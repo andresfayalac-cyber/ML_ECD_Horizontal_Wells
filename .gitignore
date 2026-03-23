@@ -1,0 +1,17 @@
+# Bases de datos e información cruda
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+*.csv
+*.txt
+
+# Entornos virtuales y archivos de sistema
+.venv/
+.vscode
+__pycache__/
+.ipynb_checkpoints/
+
+# Modelos .pkl o .keras que superan los 100MB, 
+models/trained/*.pkl
+models/trained/*.keras

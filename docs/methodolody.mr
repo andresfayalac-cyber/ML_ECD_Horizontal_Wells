@@ -1,0 +1,23 @@
+# Project Methodology
+
+This project follows a structured Data Science workflow tailored for oil and gas depth-series data (Drilling processes)
+
+## 1. Data Understanding & Preprocessing
+* **Source:** 18 horizontal wells exported as raw `.txt` log files.
+* **Cleaning:** Removal of sensor nulls (`-999.25`), dropping physical unit headers, and handling erratic outliers through domain knowledge (e.g., removing unphysical ECD values).
+
+## 2. Exploratory Data Analysis (EDA)
+* **Visual Inspection:** Created dynamic 6-track Log Plots (depth vs. parameters) to identify data continuity and anomalies.
+* **Correlation Analysis:** Pearson correlation matrices to identify relationships between mechanical/hydraulic parameters and the target (ECD).
+
+## 3. Feature Engineering & Selection
+* **Domain Filtering:** Dropped redundant features (e.g., individual pump SPM signals in favor of total `Flow In`) and non-mechanical data (gas chromatography, lithology).
+* **Variance Inflation Factor (VIF):** Applied iterative VIF to remove severe multicollinearity. Operational drivers like `Standpipe Pressure` was algorithmically protected from removal to preserve physical context.
+
+## 4. Modeling & Hyperparameter Tuning
+* **Traditional ML:** Evaluated Ridge Regression, Decision Trees, Random Forest, Gradient Boosting, SVM, and XGBoost using `GridSearchCV` with 5-fold cross-validation.
+* **Artificial Neural Networks (ANN):** Developed a Multi-Layer Perceptron (MLP) with Batch Normalization and Dropout layers. Tuned learning rates, optimizers, and architecture using K-Fold Cross-Validation and Early Stopping.
+
+## 5. Validation (Blind Testing)
+* Models were ultimately tested on "Blind Wells" (Well 5 and Well 6) that were completely excluded from the training and tuning phases. This simulates real-time deployment in a new drilling operation.
+
